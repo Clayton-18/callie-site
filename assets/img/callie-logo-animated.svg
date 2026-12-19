@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<style>
+/* Rings ripple outward like a ringing phone. All 3 rings stay visible (brand rule): they only get brighter, never disappear. */
+.ring{transform-box:view-box;transform-origin:50px 50px}
+.r1{animation:r1 2.4s ease-in-out infinite}
+.r2{animation:r2 2.4s ease-in-out infinite .18s}
+.r3{animation:r3 2.4s ease-in-out infinite .36s}
+@keyframes r1{0%,55%,100%{opacity:.88}18%{opacity:1;transform:scale(1.025)}}
+@keyframes r2{0%,55%,100%{opacity:.53}18%{opacity:.95;transform:scale(1.03)}}
+@keyframes r3{0%,55%,100%{opacity:.32}18%{opacity:.8;transform:scale(1.02)}}
+.btn{transform-box:view-box;transform-origin:50px 50px;animation:btn 2.4s ease-in-out infinite}
+@keyframes btn{0%,55%,100%{transform:scale(1)}12%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.r1,.r2,.r3,.btn{animation:none}}
+</style>
+<circle class="ring r3" cx="50" cy="50" r="47.70" fill="none" stroke="#34C759" stroke-width="2.6" opacity="0.32"/>
+<circle class="ring r2" cx="50" cy="50" r="41.70" fill="none" stroke="#34C759" stroke-width="2.6" opacity="0.53"/>
+<circle class="ring r1" cx="50" cy="50" r="35.70" fill="none" stroke="#34C759" stroke-width="2.6" opacity="0.88"/>
+<g class="btn">
+<circle cx="50" cy="50" r="31" fill="#34C759"/>
+<g transform="translate(50 50) scale(1.45 1) rotate(45) scale(1.8213) translate(-12 -12)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#FFFFFF"/></g>
+</g>
+</svg>
