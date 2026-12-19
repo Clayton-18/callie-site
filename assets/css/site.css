@@ -2,7 +2,7 @@
 :root{
   --ink:#0A1628; --panel:#11203A; --panel2:#182B4A;
   --green:#34C759; --green2:#5EE07F; --soft:#BFD3EA;
-  --white:#F4F6FA; --mute:#8FA3BF; --line:rgba(191,211,234,.14);
+  --white:#F5F7FA; --mute:#8FA3BF; --line:rgba(191,211,234,.14);
   --r:20px; --max:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,13 +46,13 @@ section{padding:96px 0}
 .hero .lead{margin:24px 0 32px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .hero-art{position:relative}
-.hero-art .photo{border-radius:28px;overflow:hidden;aspect-ratio:4/4.4;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.hero-art .photo{border-radius:28px;overflow:hidden;aspect-ratio:4/4.4;box-shadow:0 40px 80px rgba(var(--shadow-rgb),.45)}
 .hero-art .photo img{width:100%;height:100%;object-fit:cover;object-position:42% 40%}
 .card-float{position:absolute;left:-36px;bottom:-28px;max-width:330px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.card-float{left:12px;right:12px;max-width:none}}
 
 /* Text-summary card (same as the ads) */
-.sms{background:var(--white);color:var(--ink);border-radius:22px;padding:20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:15px;line-height:1.5}
+.sms{background:var(--white);color:var(--ink);border-radius:22px;padding:20px 22px;box-shadow:0 18px 40px rgba(var(--shadow-rgb),.35);font-size:15px;line-height:1.5}
 .sms .from{display:flex;align-items:center;gap:8px;font:700 13px/1 Sora,sans-serif;color:#4a5a72;margin-bottom:10px}
 .sms .from img{width:22px;height:22px}
 .sms b{font-weight:700}
@@ -292,7 +292,7 @@ footer .brand img{width:34px;height:34px}
 /* Pricing: green glows like the "First week free" ads */
 .sec-glow{background:radial-gradient(ellipse at 85% 5%,rgba(52,199,89,.30) 0%,rgba(52,199,89,0) 45%),radial-gradient(ellipse at 5% 100%,rgba(52,199,89,.20) 0%,rgba(52,199,89,0) 50%),linear-gradient(160deg,#0B1A33 0%,var(--ink) 70%)}
 .sec-glow .plan{background:rgba(17,32,58,.85);backdrop-filter:blur(6px)}
-.sec-glow .plan.main{background:linear-gradient(180deg,#14305A,rgba(17,32,58,.9));box-shadow:0 0 0 6px rgba(52,199,89,.10),0 30px 70px rgba(0,0,0,.35)}
+.sec-glow .plan.main{background:linear-gradient(180deg,#14305A,rgba(17,32,58,.9));box-shadow:0 0 0 6px rgba(52,199,89,.10),0 30px 70px rgba(var(--shadow-rgb),.35)}
 
 /* FAQ: quiet navy fade */
 #faq:not(.panel-sec){background:linear-gradient(180deg,var(--ink) 0%,#0D1C33 100%)}
@@ -331,9 +331,9 @@ footer .brand img{width:34px;height:34px}
   /* Our main plan: soft green pulse, same 2.4s beat as the logo */
   .plan.main{animation:planPulse 2.4s ease-out infinite}
   @keyframes planPulse{
-    0%{box-shadow:0 0 0 0 rgba(52,199,89,.45),0 30px 70px rgba(0,0,0,.35)}
-    70%{box-shadow:0 0 0 16px rgba(52,199,89,0),0 30px 70px rgba(0,0,0,.35)}
-    100%{box-shadow:0 0 0 0 rgba(52,199,89,0),0 30px 70px rgba(0,0,0,.35)}}
+    0%{box-shadow:0 0 0 0 rgba(52,199,89,.45),0 30px 70px rgba(var(--shadow-rgb),.35)}
+    70%{box-shadow:0 0 0 16px rgba(52,199,89,0),0 30px 70px rgba(var(--shadow-rgb),.35)}
+    100%{box-shadow:0 0 0 0 rgba(52,199,89,0),0 30px 70px rgba(var(--shadow-rgb),.35)}}
 }
 .step{position:relative}
 @media(min-width:861px){.step::after{left:0}}
@@ -345,7 +345,7 @@ footer .brand img{width:34px;height:34px}
 .more summary:hover,.more[open] summary{color:var(--white)}
 .more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .more[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.more .menu{position:absolute;right:0;top:calc(100% + 10px);min-width:230px;background:var(--panel);border:1px solid rgba(191,211,234,.18);border-radius:16px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:30}
+.more .menu{position:absolute;right:0;top:calc(100% + 10px);min-width:230px;background:var(--panel);border:1px solid rgba(191,211,234,.18);border-radius:16px;padding:8px;box-shadow:0 24px 60px rgba(var(--shadow-rgb),.5);z-index:30}
 .nav .more .menu a{display:flex;align-items:center;min-height:var(--tap);padding:0 14px;border-radius:10px;color:var(--white);text-decoration:none;font-size:15px}
 .nav .more .menu a:hover{background:var(--panel2);color:var(--white)}
 .nav .more .menu a.m-only{display:none}
@@ -373,3 +373,66 @@ footer .brand img{width:34px;height:34px}
 .blog-hero .wrap{display:block}
 .blog-hero .crumb{margin-bottom:16px}
 .blog-hero .lead{margin:20px auto 0}
+
+/* ===================================================================
+   Polish pass (12-19): 17-point checklist
+   =================================================================== */
+/* Design system: semantic tokens for every derived shade (all hue 216, except brand green) */
+:root{
+  --white:#F5F7FA; --paper:#F9FBFD; --mint:#E2F6E8;
+  --ink-lift:#0B1A33; --ink-fade:#0D1C33; --blue-glow:#1C365E; --blue-band:#1A3358; --navy-lift:#14305A;
+  --shadow-rgb:4,10,22;           /* navy-tinted shadow, never pure black */
+  --shadow-green:22,92,44;        /* green-tinted shadow for the green card */
+}
+
+/* Eased gradients (no hard fade lines) */
+.hero{background:radial-gradient(ellipse at 88% 85%,rgba(52,199,89,0.2) 0.0%,rgba(52,199,89,0.1476) 9.5%,rgba(52,199,89,0.1082) 17.0%,rgba(52,199,89,0.0764) 23.5%,rgba(52,199,89,0.0556) 28.25%,rgba(52,199,89,0.0388) 32.5%,rgba(52,199,89,0.0252) 36.5%,rgba(52,199,89,0.015) 40.1%,rgba(52,199,89,0.0084) 43.05%,rgba(52,199,89,0.0042) 45.5%,rgba(52,199,89,0.0016) 47.6%,rgba(52,199,89,0.0004) 49.1%,rgba(52,199,89,0.0) 50.0%),radial-gradient(ellipse at 50% 0%,rgba(28,54,94,1) 0.0%,rgba(28,54,94,0.738) 12.16%,rgba(28,54,94,0.541) 21.76%,rgba(28,54,94,0.382) 30.08%,rgba(28,54,94,0.278) 36.16%,rgba(28,54,94,0.194) 41.6%,rgba(28,54,94,0.126) 46.72%,rgba(28,54,94,0.075) 51.33%,rgba(28,54,94,0.042) 55.1%,rgba(28,54,94,0.021) 58.24%,rgba(28,54,94,0.008) 60.93%,rgba(28,54,94,0.002) 62.85%,rgba(28,54,94,0) 64.0%),var(--ink)}
+.trades{background:linear-gradient(90deg,#11203A 0.0%,#13233E 9.5%,#142541 17.0%,#152744 23.5%,#162846 28.25%,#172947 32.5%,#172A48 36.5%,#172A49 40.1%,#182B49 43.05%,#182B4A 45.5%,#182B4A 47.6%,#182B4A 49.1%,#182B4A 50.0%,#162846 59.5%,#152643 67.0%,#142440 73.5%,#13233E 78.25%,#12223D 82.5%,#12213C 86.5%,#12213B 90.1%,#11203B 93.05%,#11203A 95.5%,#11203A 97.6%,#11203A 99.1%,#11203A 100.0%)}
+.sec-problem{background:radial-gradient(ellipse at 0% 50%,rgba(28,54,94,0.85) 0.0%,rgba(28,54,94,0.6273) 11.4%,rgba(28,54,94,0.4599) 20.4%,rgba(28,54,94,0.3247) 28.2%,rgba(28,54,94,0.2363) 33.9%,rgba(28,54,94,0.1649) 39.0%,rgba(28,54,94,0.1071) 43.8%,rgba(28,54,94,0.0638) 48.12%,rgba(28,54,94,0.0357) 51.66%,rgba(28,54,94,0.0179) 54.6%,rgba(28,54,94,0.0068) 57.12%,rgba(28,54,94,0.0017) 58.92%,rgba(28,54,94,0.0) 60.0%),var(--ink)}
+.sec-blue{background:radial-gradient(ellipse at 100% 0%,rgba(52,199,89,0.14) 0.0%,rgba(52,199,89,0.1033) 8.36%,rgba(52,199,89,0.0757) 14.96%,rgba(52,199,89,0.0535) 20.68%,rgba(52,199,89,0.0389) 24.86%,rgba(52,199,89,0.0272) 28.6%,rgba(52,199,89,0.0176) 32.12%,rgba(52,199,89,0.0105) 35.29%,rgba(52,199,89,0.0059) 37.88%,rgba(52,199,89,0.0029) 40.04%,rgba(52,199,89,0.0011) 41.89%,rgba(52,199,89,0.0003) 43.21%,rgba(52,199,89,0.0) 44.0%),linear-gradient(170deg,#1A3358 0.0%,#193154 7.6%,#192F52 13.6%,#192E4F 18.8%,#192D4E 22.6%,#182D4D 26.0%,#182C4C 29.2%,#182C4B 32.08%,#182B4B 34.44%,#182B4A 36.4%,#182B4A 38.08%,#182B4A 39.28%,#182B4A 40.0%,#162846 51.4%,#152643 60.4%,#142440 68.2%,#13233E 73.9%,#12223D 79.0%,#12213C 83.8%,#12213B 88.12%,#11203B 91.66%,#11203A 94.6%,#11203A 97.12%,#11203A 98.92%,#11203A 100.0%)}
+.sec-light{background:linear-gradient(170deg,#F9FBFD 0.0%,#F8FAFC 10.45%,#F7F9FC 18.7%,#F7F9FB 25.85%,#F6F8FB 31.07%,#F6F8FB 35.75%,#F6F8FA 40.15%,#F5F7FA 44.11%,#F5F7FA 47.35%,#F5F7FA 50.05%,#F5F7FA 52.36%,#F5F7FA 54.01%,#F5F7FA 55.0%,#F0F7F5 63.55%,#ECF7F2 70.3%,#E9F6EF 76.15%,#E7F6ED 80.42%,#E6F6EB 84.25%,#E4F6EA 87.85%,#E3F6E9 91.09%,#E3F6E9 93.75%,#E2F6E8 95.95%,#E2F6E8 97.84%,#E2F6E8 99.19%,#E2F6E8 100.0%)}
+.demo{background:radial-gradient(ellipse at 100% 0%,rgba(244,255,247,0.38) 0.0%,rgba(244,255,247,0.2804) 10.45%,rgba(244,255,247,0.2056) 18.7%,rgba(244,255,247,0.1452) 25.85%,rgba(244,255,247,0.1056) 31.07%,rgba(244,255,247,0.0737) 35.75%,rgba(244,255,247,0.0479) 40.15%,rgba(244,255,247,0.0285) 44.11%,rgba(244,255,247,0.016) 47.35%,rgba(244,255,247,0.008) 50.05%,rgba(244,255,247,0.003) 52.36%,rgba(244,255,247,0.0008) 54.01%,rgba(244,255,247,0.0) 55.0%),linear-gradient(135deg,#34C759 0.0%,#3FCE63 19.0%,#47D26A 34.0%,#4ED670 47.0%,#52D974 56.5%,#56DB78 65.0%,#59DD7A 73.0%,#5BDE7C 80.2%,#5CDF7D 86.1%,#5DDF7E 91.0%,#5EE07F 95.2%,#5EE07F 98.2%,#5EE07F 100.0%);box-shadow:0 30px 80px rgba(var(--shadow-green),.35)}
+.sec-glow{background:radial-gradient(ellipse at 85% 5%,rgba(52,199,89,0.3) 0.0%,rgba(52,199,89,0.2214) 9.5%,rgba(52,199,89,0.1623) 17.0%,rgba(52,199,89,0.1146) 23.5%,rgba(52,199,89,0.0834) 28.25%,rgba(52,199,89,0.0582) 32.5%,rgba(52,199,89,0.0378) 36.5%,rgba(52,199,89,0.0225) 40.1%,rgba(52,199,89,0.0126) 43.05%,rgba(52,199,89,0.0063) 45.5%,rgba(52,199,89,0.0024) 47.6%,rgba(52,199,89,0.0006) 49.1%,rgba(52,199,89,0.0) 50.0%),radial-gradient(ellipse at 5% 100%,rgba(52,199,89,0.2) 0.0%,rgba(52,199,89,0.1476) 10.26%,rgba(52,199,89,0.1082) 18.36%,rgba(52,199,89,0.0764) 25.38%,rgba(52,199,89,0.0556) 30.51%,rgba(52,199,89,0.0388) 35.1%,rgba(52,199,89,0.0252) 39.42%,rgba(52,199,89,0.015) 43.31%,rgba(52,199,89,0.0084) 46.49%,rgba(52,199,89,0.0042) 49.14%,rgba(52,199,89,0.0016) 51.41%,rgba(52,199,89,0.0004) 53.03%,rgba(52,199,89,0.0) 54.0%),linear-gradient(160deg,#0B1A33 0.0%,#0B1930 13.3%,#0B182E 23.8%,#0A182C 32.9%,#0A172B 39.55%,#0A172A 45.5%,#0A1729 51.1%,#0A1629 56.14%,#0A1628 60.27%,#0A1628 63.7%,#0A1628 66.64%,#0A1628 68.74%,#0A1628 70.0%)}
+#faq:not(.panel-sec){background:linear-gradient(180deg,#0A1628 0.0%,#0B182B 19.0%,#0B192D 34.0%,#0C1A2F 47.0%,#0C1A30 56.5%,#0C1B31 65.0%,#0D1B32 73.0%,#0D1C32 80.2%,#0D1C33 86.1%,#0D1C33 91.0%,#0D1C33 95.2%,#0D1C33 98.2%,#0D1C33 100.0%)}
+.final{background:radial-gradient(ellipse at 50% 0%,rgba(52,199,89,0.32) 0.0%,rgba(52,199,89,0.2362) 11.4%,rgba(52,199,89,0.1731) 20.4%,rgba(52,199,89,0.1222) 28.2%,rgba(52,199,89,0.089) 33.9%,rgba(52,199,89,0.0621) 39.0%,rgba(52,199,89,0.0403) 43.8%,rgba(52,199,89,0.024) 48.12%,rgba(52,199,89,0.0134) 51.66%,rgba(52,199,89,0.0067) 54.6%,rgba(52,199,89,0.0026) 57.12%,rgba(52,199,89,0.0006) 58.92%,rgba(52,199,89,0.0) 60.0%),radial-gradient(ellipse at 10% 100%,rgba(52,199,89,0.18) 0.0%,rgba(52,199,89,0.1328) 10.26%,rgba(52,199,89,0.0974) 18.36%,rgba(52,199,89,0.0688) 25.38%,rgba(52,199,89,0.05) 30.51%,rgba(52,199,89,0.0349) 35.1%,rgba(52,199,89,0.0227) 39.42%,rgba(52,199,89,0.0135) 43.31%,rgba(52,199,89,0.0076) 46.49%,rgba(52,199,89,0.0038) 49.14%,rgba(52,199,89,0.0014) 51.41%,rgba(52,199,89,0.0004) 53.03%,rgba(52,199,89,0.0) 54.0%),linear-gradient(160deg,#0B1A33 0.0%,#0B1930 13.3%,#0B182E 23.8%,#0A182C 32.9%,#0A172B 39.55%,#0A172A 45.5%,#0A1729 51.1%,#0A1629 56.14%,#0A1628 60.27%,#0A1628 63.7%,#0A1628 66.64%,#0A1628 68.74%,#0A1628 70.0%)}
+.sec-glow .plan.main{background:linear-gradient(180deg,#14305A 0.0%,#132C52 19.0%,#13294B 34.0%,#122646 47.0%,#122443 56.5%,#122340 65.0%,#11223E 73.0%,#11213C 80.2%,#11213B 86.1%,#11203B 91.0%,#11203A 95.2%,#11203A 98.2%,#11203A 100.0%)}
+
+/* Tinted shadows on colored backgrounds */
+.hero-art .photo{box-shadow:0 40px 80px rgba(var(--shadow-rgb),.55)}
+.sms{box-shadow:0 18px 40px rgba(var(--shadow-rgb),.40)}
+.more .menu{box-shadow:0 24px 60px rgba(var(--shadow-rgb),.55)}
+.sec-light .wont{box-shadow:0 30px 60px rgba(var(--shadow-rgb),.22)}
+
+/* Fewer alignment lines: the hero text card lines up with the photo's right edge instead of poking past the grid */
+@media(min-width:901px){.card-float{right:0;bottom:-32px}}
+
+/* Buttons never wrap; smaller padding on very narrow phones so they still fit */
+.btn{white-space:nowrap}
+@media(max-width:380px){.btn{padding:16px 20px;font-size:16px}.plan{padding:28px 20px}}
+
+/* Highlights stick out past the text (overhang without moving the words) */
+.sec-light .g{padding:0 .16em;margin:0 -.16em}
+
+/* Nothing scrolls sideways (safety net; layouts were also checked at 320-1920px) */
+body{overflow-x:clip}
+
+/* Fade overlaps as one group: step numbers grow from nothing instead of fading over the line */
+@media(prefers-reduced-motion:no-preference){
+  .js .steps.reveal .step::before{transform:scale(0);opacity:1}
+  .js .steps.reveal.in .step::before{transform:scale(1);opacity:1;transition:transform .5s cubic-bezier(.34,1.56,.64,1) var(--d)}
+  /* >= 24fps: pulses use transform + opacity only (GPU), no box-shadow / filter animation */
+  .js .steps.reveal.in .step::after{box-shadow:none;border:2px solid var(--green);animation:ping2 .9s ease-out calc(var(--d) + .3s) 1 both;opacity:0}
+  @keyframes ping2{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+  .plan.main{animation:none}
+  .plan.main::after{content:"";position:absolute;inset:-2px;border-radius:26px;border:2px solid var(--green);pointer-events:none;animation:planRing 2.4s ease-out infinite;will-change:transform,opacity}
+  @keyframes planRing{0%{transform:scale(1);opacity:.65}70%,100%{transform:scale(1.045,1.03);opacity:0}}
+  .glow{animation:none}
+}
+.glow{filter:drop-shadow(0 0 6px rgba(52,199,89,.45))}
+.sec-glow .plan.main{box-shadow:0 0 0 6px rgba(52,199,89,.10),0 30px 70px rgba(var(--shadow-rgb),.45)}
+
+/* Ready for later content */
+code,kbd,pre,samp{font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1}
+blockquote,.quote{hanging-punctuation:first}
+.hang{text-indent:-.42em}                       /* for a paragraph that starts with an opening quote */
+.alert{font-weight:700} .alert::before{content:"Important: "}  /* urgency in words, not color alone */
