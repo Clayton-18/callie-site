@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hear Callie answer as your business | Free demo</title>
+<meta name="description" content="Tell us your business and Callie, the AI receptionist, answers a demo line as you. Free, no card.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1628">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=13">
+<link rel="stylesheet" href="../../assets/css/site.css?v=13">
+<link rel="stylesheet" href="../../assets/css/demo.css?v=3">
+</head>
+<body class="demo-page">
+<header class="d-top"><a class="brand" href="../../"><img src="../../assets/img/callie-logo-animated.svg" alt="" width="34" height="34">Callie</a></header>
+<main class="d-main" id="main">
+<div class="d-card">
+<p class="d-eyebrow">Free demo · 60 seconds</p>
+<h1>Hear Callie answer as your business.</h1>
+<p class="d-sub">Fill this in and your demo line is ready the second you tap the button. No card, no sales call.</p>
+<form id="demo-form" data-variant="a" novalidate>
+  <div class="err" role="alert"></div>
+  <div class="row2">
+    <div class="f"><label for="fn">First name</label><input class="in" id="fn" name="first_name" autocomplete="given-name" placeholder="Mike"></div>
+    <div class="f"><label for="bn">Business name</label><input class="in" id="bn" name="business_name" autocomplete="organization" placeholder="Lone Star Comfort Air"></div>
+  </div>
+  <div class="f"><label for="ind">What kind of business?</label>
+    <input class="in" id="ind" name="industry" list="ind-list" placeholder="HVAC, plumbing, roofing…" autocomplete="off">
+    <datalist id="ind-list"><option value="HVAC"><option value="Plumbing"><option value="Electrical"><option value="Roofing"><option value="Lawn &amp; landscaping"><option value="Pool service"><option value="Cleaning"><option value="Pest control"><option value="Garage doors"><option value="Locksmith"><option value="Auto repair"><option value="Salon"></datalist>
+  </div>
+  <fieldset class="f"><legend>Average job is worth</legend>
+    <div class="pills">
+      <label class="choice"><input type="radio" name="job_value" value="under-150"><span>Under $150</span></label>
+      <label class="choice"><input type="radio" name="job_value" value="150-500"><span>$150–500</span></label>
+      <label class="choice"><input type="radio" name="job_value" value="500-1500"><span>$500–1,500</span></label>
+      <label class="choice"><input type="radio" name="job_value" value="1500-plus"><span>$1,500+</span></label>
+    </div></fieldset>
+  <fieldset class="f"><legend>Calls you miss in a week <span class="hint">(a guess is fine)</span></legend>
+    <div class="pills">
+      <label class="choice"><input type="radio" name="missed_calls" value="0-2"><span>0–2</span></label>
+      <label class="choice"><input type="radio" name="missed_calls" value="3-5"><span>3–5</span></label>
+      <label class="choice"><input type="radio" name="missed_calls" value="6-10"><span>6–10</span></label>
+      <label class="choice"><input type="radio" name="missed_calls" value="10-plus"><span>10+</span></label>
+    </div></fieldset>
+  <div class="f"><label for="ph">Mobile number <span class="hint">(your demo line knows you by it)</span></label>
+    <input class="in" id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(214) 555-0100"></div>
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn d-btn" type="submit">Build my demo →</button>
+  <p class="consent">By tapping Build my demo, you agree Callie (Redmon Strategic Ventures LLC) may call and text this number about your demo, including automated texts. Consent isn't a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="../../terms/">Terms</a> · <a href="../../privacy/">Privacy</a></p>
+</form>
+</div>
+<p class="trust">Clayton, Dallas-Fort Worth. <b>You deal with me directly.</b></p>
+</main>
+
+<template id="done-tpl">
+  <div class="done">
+    <img class="ring" src="../../assets/img/callie-logo-animated.svg" alt="" width="84" height="84">
+    <h1 tabindex="-1">Your demo is ready, <span data-first></span>.</h1>
+    <p class="d-sub">Callie will answer as <strong data-biz></strong>.</p>
+    <a class="btn call" href="#">Call Callie now</a>
+    <p class="num"></p>
+    <p class="from">Call from <span data-phone></span> so Callie knows it's you.</p>
+    <ol>
+      <li>Play a customer. Ask for a quote, ask if you're open Sunday, try to stump it.</li>
+      <li>Hang up. You'll get the same text a real call to <span data-biz2></span> would send you.</li>
+      <li>Like it? Start your free week and we set it up on your real number.</li>
+    </ol>
+    <div class="loss"><div><strong data-loss></strong>If half the calls you miss were jobs, that's what's going to voicemail.</div></div>
+  </div>
+</template>
+<script src="../../assets/js/demo.js?v=2"></script>
+</body>
+</html>

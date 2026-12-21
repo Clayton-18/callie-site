@@ -1,0 +1,150 @@
+// Shared code for the demo forms (/demo/a one page, /demo/b step by step).
+// Both send the same fields to the same endpoint and end on the same "your demo is ready" screen.
+(function () {
+  var API = location.hostname === "localhost" ? "http://localhost:8792/api/lead" : "https://app.callieanswers.com/api/lead";
+  var DEMO_TEL = "+14697471396", DEMO_SHOW = "(469) 747-1396";
+  var form = document.getElementById("demo-form");
+  if (!form) return;
+  var variant = form.getAttribute("data-variant");
+  var qs = new URLSearchParams(location.search);
+  var started = 0;
+
+  // Keep ad tracking (utm_*, fbclid) for the whole visit, even if the URL changes.
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
+  var track = {};
+  try { track = JSON.parse(sessionStorage.getItem("callie_track") || "{}"); } catch (e) {}
+  KEYS.forEach(function (k) { if (qs.get(k)) track[k] = qs.get(k); });
+  try { sessionStorage.setItem("callie_track", JSON.stringify(track)); localStorage.setItem("callie_variant", variant); } catch (e) {}
+
+  form.addEventListener("input", function () { if (!started) started = Date.now(); }, true);
+  form.addEventListener("change", function () { if (!started) started = Date.now(); }, true);
+
+  // Mobile number: format as (214) 555-0100 while typing.
+  var phone = form.querySelector("[name=phone]");
+  if (phone) phone.addEventListener("input", function () {
+    var d = phone.value.replace(/\D/g, "");
+    if (d.length === 11 && d[0] === "1") d = d.slice(1);
+    d = d.slice(0, 10);
+    phone.value = d.length > 6 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : d.length > 3 ? "(" + d.slice(0, 3) + ") " + d.slice(3) : d;
+    phone.removeAttribute("aria-invalid");
+  });
+
+  // Same math as the server: missed calls a week x 4.33 weeks x half were jobs x job value.
+  var JOB = { "under-150": [100, "$150"], "150-500": [300, "$300"], "500-1500": [900, "$900"], "1500-plus": [2000, "$2,000"] };
+  var MISS = { "0-2": 1, "3-5": 4, "6-10": 8, "10-plus": 12 };
+  function loss(job, missed) {
+    if (!JOB[job] || !MISS[missed]) return 0;
+    return Math.max(100, Math.round(MISS[missed] * 4.33 * 0.5 * JOB[job][0] / 100) * 100);
+  }
+  function money(n) { return "$" + n.toLocaleString("en-US"); }
+  function val(name) {
+    var el = form.querySelector("[name=" + name + "]:checked") || form.querySelector("[name=" + name + "]:not([type=radio])");
+    return el ? el.value.trim() : "";
+  }
+  function industry() {
+    var v = val("industry");
+    if (v === "__other") v = (form.querySelector("[name=industry_other]") || {}).value || "";
+    return v.trim();
+  }
+
+  var err = form.querySelector(".err");
+  function showErr(msg) { err.textContent = msg; err.classList.add("on"); err.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  function clearErr() { err.classList.remove("on"); }
+
+  // ---- Version B: one question per screen ----
+  var steps = [].slice.call(form.querySelectorAll(".qstep"));
+  var at = 0;
+  function show(i) {
+    steps[at].classList.remove("on"); at = i; steps[at].classList.add("on"); clearErr();
+    var bar = form.querySelector(".prog .bar i"), n = form.querySelector(".prog .n");
+    if (bar) bar.style.width = ((at + 1) / steps.length * 100) + "%";
+    if (n) n.textContent = "Step " + (at + 1) + " of " + steps.length;
+    if (at === 3) {
+      var l = loss(val("job_value"), val("missed_calls"));
+      var box = form.querySelector("#loss-preview");
+      if (box && l) { box.querySelector("strong").textContent = "About " + money(l) + " a month"; box.hidden = false; }
+    }
+    var first = steps[at].querySelector("input.in");
+    if (first && at > 0) setTimeout(function () { first.focus({ preventScroll: true }); }, 280);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function stepOk(i) {
+    var s = steps[i], need = s.getAttribute("data-need");
+    if (need === "industry") { if (!industry()) return "Pick one, or type what you do."; }
+    if (need === "missed_calls" && !val("missed_calls")) return "Pick one.";
+    if (need === "job_value" && !val("job_value")) return "Pick one.";
+    if (need === "names") { if (!val("business_name")) return "Please add your business name."; if (!val("first_name")) return "Please add your first name."; }
+    return "";
+  }
+  if (steps.length) {
+    steps[0].classList.add("on");
+    form.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.name === "industry") {
+        var other = form.querySelector(".other");
+        if (t.value === "__other") { other.classList.add("on"); other.querySelector("input").focus(); return; }
+        other.classList.remove("on");
+      }
+      // A tapped tile moves on by itself.
+      if (t.type === "radio" && steps[at].contains(t) && at < steps.length - 1) setTimeout(function () { show(at + 1); }, 220);
+    });
+    form.addEventListener("click", function (e) {
+      if (e.target.closest(".next")) { e.preventDefault(); var m = stepOk(at); if (m) return showErr(m); show(at + 1); }
+      if (e.target.closest(".back")) { e.preventDefault(); if (at > 0) show(at - 1); }
+    });
+    form.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && at < steps.length - 1 && e.target.tagName === "INPUT") {
+        e.preventDefault(); var m = stepOk(at); if (m) return showErr(m); show(at + 1);
+      }
+    });
+  } else {
+    var ind = form.querySelector("[name=industry]");
+    if (ind) ind.addEventListener("input", clearErr);
+  }
+
+  // ---- Submit (both versions) ----
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); clearErr();
+    var data = {
+      variant: variant, first_name: val("first_name"), business_name: val("business_name"), industry: industry(),
+      phone: phone.value, job_value: val("job_value"), missed_calls: val("missed_calls"),
+      consent: true, website: val("website"), page: location.pathname, referrer: document.referrer,
+      form_ms: started ? Date.now() - started : null, test: qs.get("test") === "1"
+    };
+    KEYS.forEach(function (k) { if (track[k]) data[k] = track[k]; });
+    var miss = !data.first_name ? "Please add your first name." : !data.business_name ? "Please add your business name." :
+      !data.industry ? "Please say what kind of business it is." : !data.job_value ? "Please pick an average job value." :
+      !data.missed_calls ? "Please pick how many calls you miss." : phone.value.replace(/\D/g, "").length !== 10 ? "Please enter a 10-digit mobile number." : "";
+    if (miss) { if (/mobile/.test(miss)) phone.setAttribute("aria-invalid", "true"); return showErr(miss); }
+
+    var btn = form.querySelector("[type=submit]"), label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = "Building your demo…";
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) {
+        if (!r.ok || !r.j.ok) throw new Error((r.j && r.j.error) || "Something went wrong. Please try again.");
+        if (window.fbq) window.fbq("track", "Lead", { content_name: "demo-form-" + variant });
+        done(data, r.j.monthly_loss || loss(data.job_value, data.missed_calls));
+      })
+      .catch(function (x) {
+        btn.disabled = false; btn.innerHTML = label;
+        showErr(x && x.message && x.message !== "Failed to fetch" ? x.message : "We couldn't reach our server. Check your connection and try again.");
+      });
+  });
+
+  function done(d, l) {
+    var tpl = document.getElementById("done-tpl"), box = document.querySelector(".d-card");
+    box.innerHTML = tpl.innerHTML;
+    function set(sel, txt) { var el = box.querySelector(sel); if (el) el.textContent = txt; }
+    set("[data-first]", d.first_name);
+    set("[data-biz]", d.business_name);
+    set("[data-biz2]", d.business_name);
+    set("[data-phone]", d.phone);
+    set("[data-loss]", "About " + money(l) + " a month");
+    box.querySelector(".call").setAttribute("href", "tel:" + DEMO_TEL);
+    set(".num", DEMO_SHOW);
+    var t = document.querySelector(".trust"); if (t) t.hidden = true;
+    window.scrollTo({ top: 0 });
+    box.querySelector("h1").focus();
+  }
+})();
