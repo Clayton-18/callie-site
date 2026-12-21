@@ -27,11 +27,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=12">
-<link rel="stylesheet" href="assets/css/site.css?v=12">
+<link rel="stylesheet" href="assets/css/fonts.css?v=13">
+<link rel="stylesheet" href="assets/css/site.css?v=13">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","name":"Callie","url":"https://callieanswers.com/","logo":"https://callieanswers.com/apple-touch-icon.png","parentOrganization":{"@type":"Organization","name":"Redmon Strategic Ventures"},"areaServed":"Dallas-Fort Worth, TX"},
+ {"@type":"Organization","name":"Callie","url":"https://callieanswers.com/","logo":"https://callieanswers.com/apple-touch-icon.png","email":"support@callieanswers.com","parentOrganization":{"@type":"Organization","name":"Redmon Strategic Ventures","legalName":"Redmon Strategic Ventures LLC","email":"support@callieanswers.com"},"areaServed":"Dallas-Fort Worth, TX"},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"What does Callie cost?","acceptedAnswer":{"@type":"Answer","text":"Starter is $197 a month for up to 100 calls. Standard is $297 a month for up to 250 calls. Custom starts at $497 a month plus a $497 setup fee. Every plan starts with a free week and is month to month."}},
   {"@type":"Question","name":"Will callers know they're talking to an AI?","acceptedAnswer":{"@type":"Answer","text":"Callie is an AI receptionist, not a person. It answers in your business name. If you want the greeting to say up front that it's an AI assistant, we'll set it up that way."}},
@@ -143,7 +143,7 @@
         <div class="row"><span>Linda · McKinney</span><span>Roof leak after storm</span></div>
         <div class="row"><span>Mike · Plano</span><span>AC tune-up quote</span></div>
         <div class="row"><span>Dana · Allen</span><span>Pool pump making noise</span></div>
-        <div class="row"><span>Wrong number</span><span>Not passed on</span></div>
+        <div class="row"><span>Wrong number</span><span>Marked wrong number</span></div>
       </div>
       <div class="box">
         <h3>What lands on your phone</h3>
@@ -226,7 +226,7 @@
           <li>More than one phone line or location</li>
           <li>Set up around how your shop takes jobs</li>
         </ul>
-        <a class="btn ghost" href="#contact">Ask about Custom</a>
+        <a class="btn ghost" href="mailto:support@callieanswers.com?subject=Callie%20Custom%20plan">Ask about Custom</a>
       </div>
     </div>
     <ul class="reassure">
@@ -234,7 +234,7 @@
       <li>Keep your number. Just forward your calls</li>
       <li>You decide what Callie tells callers</li>
     </ul>
-    <p class="terms">First week free on Starter and Standard: card on file, $0 due today, charged after 7 days unless you cancel. Extra calls over your plan are $1.50 each, and we'll tell you before we bill them.</p>
+    <p class="terms">First week free on Starter and Standard: card on file, $0 due today, charged after 7 days unless you cancel. Extra calls over your plan are $1.50 each, and we'll tell you before we bill them. See the <a href="terms/">Terms</a> and <a href="refunds/">Refund Policy</a>.</p>
   </div>
 </section>
 
@@ -294,16 +294,18 @@
   <div class="wrap">
     <div>
       <a class="brand" href="./"><img class="glow" src="assets/img/callie-logo-animated.svg" alt="" width="34" height="34">Callie</a>
-      <p>AI receptionist · by Redmon Strategic Ventures, Dallas, TX</p>
-      <p style="margin-top:10px">Contact: TBD</p>
-      <p style="margin-top:10px">© 2026 Redmon Strategic Ventures</p>
+      <p>AI receptionist · by Redmon Strategic Ventures LLC, Dallas, TX</p>
+      <p style="margin-top:10px">Email: <a href="mailto:support@callieanswers.com">support@callieanswers.com</a></p>
+      <p style="margin-top:10px">© 2026 Redmon Strategic Ventures LLC</p>
     </div>
-    <nav>
+    <nav aria-label="Site">
       <a href="#plans">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="blog/">Blog</a>
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
+      <a href="privacy/">Privacy</a>
+      <a href="terms/">Terms</a>
+      <a href="refunds/">Refunds</a>
+      <a href="cookies/">Cookies</a>
     </nav>
   </div>
 </footer>

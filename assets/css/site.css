@@ -436,3 +436,10 @@ code,kbd,pre,samp{font-variant-numeric:slashed-zero;font-feature-settings:"zero"
 blockquote,.quote{hanging-punctuation:first}
 .hang{text-indent:-.42em}                       /* for a paragraph that starts with an opening quote */
 .alert{font-weight:700} .alert::before{content:"Important: "}  /* urgency in words, not color alone */
+/* Legal pages + footer links (12-19) */
+footer p a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+footer p a:hover{color:var(--white)}
+footer nav{max-width:420px;column-gap:20px;row-gap:0}
+.legal h2{font-size:clamp(21px,2.4vw,26px)}
+.legal ul li{color:var(--soft)}
+.terms a{color:inherit;text-decoration:underline;text-underline-offset:3px}
