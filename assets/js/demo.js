@@ -3,11 +3,23 @@
 (function () {
   var API = location.hostname === "localhost" ? "http://localhost:8792/api/lead" : "https://app.callieanswers.com/api/lead";
   var DEMO_TEL = "+14697471396", DEMO_SHOW = "(469) 747-1396";
+  // Meta Pixel. Empty = off. Put the Callie pixel ID here to turn it on (privacy + cookies pages already cover it).
+  var PIXEL_ID = "";
   var form = document.getElementById("demo-form");
   if (!form) return;
   var variant = form.getAttribute("data-variant");
   var qs = new URLSearchParams(location.search);
   var started = 0;
+
+  // Pixel events: PageView on load, DemoFormStart on first touch, Lead on submit. Each carries the form version.
+  if (PIXEL_ID && !/^localhost$/.test(location.hostname)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+  function pixel(kind, name, params, opts) { if (window.fbq) window.fbq(kind, name, params, opts); }
 
   // Keep ad tracking (utm_*, fbclid) for the whole visit, even if the URL changes.
   var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
@@ -16,8 +28,9 @@
   KEYS.forEach(function (k) { if (qs.get(k)) track[k] = qs.get(k); });
   try { sessionStorage.setItem("callie_track", JSON.stringify(track)); localStorage.setItem("callie_variant", variant); } catch (e) {}
 
-  form.addEventListener("input", function () { if (!started) started = Date.now(); }, true);
-  form.addEventListener("change", function () { if (!started) started = Date.now(); }, true);
+  function touch() { if (!started) { started = Date.now(); pixel("trackCustom", "DemoFormStart", { form_version: variant }); } }
+  form.addEventListener("input", touch, true);
+  form.addEventListener("change", touch, true);
 
   // Mobile number: format as (214) 555-0100 while typing.
   var phone = form.querySelector("[name=phone]");
@@ -123,7 +136,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
         if (!r.ok || !r.j.ok) throw new Error((r.j && r.j.error) || "Something went wrong. Please try again.");
-        if (window.fbq) window.fbq("track", "Lead", { content_name: "demo-form-" + variant });
+        pixel("track", "Lead", { content_name: "demo-form-" + variant, form_version: variant }, r.j.lead_id ? { eventID: r.j.lead_id } : undefined);
         done(data, r.j.monthly_loss || loss(data.job_value, data.missed_calls));
       })
       .catch(function (x) {
