@@ -12,7 +12,7 @@
 <link rel="preload" href="../../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css?v=13">
 <link rel="stylesheet" href="../../assets/css/site.css?v=13">
-<link rel="stylesheet" href="../../assets/css/demo.css?v=4">
+<link rel="stylesheet" href="../../assets/css/demo.css?v=5">
 </head>
 <body class="demo-page">
 <header class="d-top"><a class="brand" href="../../"><img src="../../assets/img/callie-logo-animated.svg" alt="" width="34" height="34">Callie</a></header>
@@ -20,7 +20,7 @@
 <div class="d-card">
 <p class="d-eyebrow">Free demo · 60 seconds</p>
 <h1>Hear Callie answer as your business.</h1>
-<p class="d-sub">Fill this in and your demo line is ready the second you tap the button. No card, no sales call.</p>
+<p class="d-sub">Fill this in and Callie calls you the second you tap the button. No card, no sales call.</p>
 <form id="demo-form" data-variant="a" novalidate>
   <div class="err" role="alert"></div>
   <div class="row2">
@@ -45,11 +45,12 @@
       <label class="choice"><input type="radio" name="missed_calls" value="6-10"><span>6–10</span></label>
       <label class="choice"><input type="radio" name="missed_calls" value="10-plus"><span>10+</span></label>
     </div></fieldset>
-  <div class="f"><label for="ph">Mobile number <span class="hint">(your demo line knows you by it)</span></label>
+  <div class="f"><label for="ph">Mobile number <span class="hint">(Callie calls this number)</span></label>
     <input class="in" id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(214) 555-0100"></div>
   <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <button class="btn d-btn" type="submit">Build my demo →</button>
-  <p class="consent">By tapping Build my demo, you agree Callie (Redmon Strategic Ventures LLC) may call and text this number about your demo, including automated texts. Consent isn't a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="../../terms/">Terms</a> · <a href="../../privacy/">Privacy</a></p>
+  <p class="callnote">Callie, our AI receptionist, will call you right away.</p>
+  <button class="btn d-btn" type="submit">Call me with my demo →</button>
+  <p class="consent">By tapping Call me with my demo, you agree Callie (Redmon Strategic Ventures LLC) may call and text this number about your demo and our service, including automated calls that use an AI voice and automated texts. Consent isn't a condition of purchase. Msg &amp; data rates may apply. Reply STOP to texts or say stop on a call to opt out. <a href="../../terms/">Terms</a> · <a href="../../privacy/">Privacy</a></p>
 </form>
 </div>
 <p class="trust">Clayton, Dallas-Fort Worth. <b>You deal with me directly.</b></p>
@@ -58,19 +59,26 @@
 <template id="done-tpl">
   <div class="done">
     <img class="ring" src="../../assets/img/callie-logo-animated.svg" alt="" width="84" height="84">
-    <h1 tabindex="-1">Your demo is ready, <span data-first></span>.</h1>
-    <p class="d-sub">Callie will answer as <strong data-biz></strong>.</p>
+    <div data-when="calling">
+      <h1 tabindex="-1">Callie is calling you, <span data-first></span>.</h1>
+      <p class="d-sub">Your phone should ring in a few seconds from <strong data-num></strong>. Pick up to hear her answer as <strong data-biz></strong>.</p>
+    </div>
+    <div data-when="ready">
+      <h1 tabindex="-1">Your demo is ready, <span data-first></span>.</h1>
+      <p class="d-sub">Callie will answer as <strong data-biz></strong>.</p>
+    </div>
+    <p class="from" data-when="calling">Didn't ring? Call her instead.</p>
     <a class="btn call" href="#">Call Callie now</a>
-    <p class="num"></p>
+    <p class="num" data-num></p>
     <p class="from">Call from <span data-phone></span> so Callie knows it's you.</p>
     <ol>
       <li>Play a customer. Ask for a quote, ask if you're open Sunday, try to stump it.</li>
-      <li>Hang up. You'll get the same text a real call to <span data-biz2></span> would send you.</li>
+      <li>Hang up whenever you like. On a real call, the caller's name, number and what they need would go straight to you.</li>
       <li>Like it? Start your free week and we set it up on your real number.</li>
     </ol>
     <div class="loss"><div><strong data-loss></strong>If half the calls you miss were jobs, that's what's going to voicemail.</div></div>
   </div>
 </template>
-<script src="../../assets/js/demo.js?v=4"></script>
+<script src="../../assets/js/demo.js?v=5"></script>
 </body>
 </html>

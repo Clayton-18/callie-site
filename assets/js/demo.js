@@ -121,7 +121,7 @@
     var data = {
       variant: variant, first_name: val("first_name"), business_name: val("business_name"), industry: industry(),
       phone: phone.value, job_value: val("job_value"), missed_calls: val("missed_calls"),
-      consent: true, website: val("website"), page: location.pathname, referrer: document.referrer,
+      consent: true, consent_version: "call-2026-12-30", tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), website: val("website"), page: location.pathname, referrer: document.referrer,
       form_ms: started ? Date.now() - started : null, test: qs.get("test") === "1"
     };
     KEYS.forEach(function (k) { if (track[k]) data[k] = track[k]; });
@@ -131,13 +131,13 @@
     if (miss) { if (/mobile/.test(miss)) phone.setAttribute("aria-invalid", "true"); return showErr(miss); }
 
     var btn = form.querySelector("[type=submit]"), label = btn.innerHTML;
-    btn.disabled = true; btn.textContent = "Building your demo…";
+    btn.disabled = true; btn.textContent = "Getting Callie…";
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
         if (!r.ok || !r.j.ok) throw new Error((r.j && r.j.error) || "Something went wrong. Please try again.");
         pixel("track", "Lead", { content_name: "demo-form-" + variant, form_version: variant }, r.j.lead_id ? { eventID: r.j.lead_id } : undefined);
-        done(data, r.j.monthly_loss || loss(data.job_value, data.missed_calls));
+        done(data, r.j.monthly_loss || loss(data.job_value, data.missed_calls), r.j.calling === true);
       })
       .catch(function (x) {
         btn.disabled = false; btn.innerHTML = label;
@@ -145,17 +145,17 @@
       });
   });
 
-  function done(d, l) {
+  function done(d, l, calling) {
     var tpl = document.getElementById("done-tpl"), box = document.querySelector(".d-card");
     box.innerHTML = tpl.innerHTML;
-    function set(sel, txt) { var el = box.querySelector(sel); if (el) el.textContent = txt; }
+    [].forEach.call(box.querySelectorAll("[data-when]"), function (el) { if (el.getAttribute("data-when") !== (calling ? "calling" : "ready")) el.remove(); });
+    function set(sel, txt) { [].forEach.call(box.querySelectorAll(sel), function (el) { el.textContent = txt; }); }
     set("[data-first]", d.first_name);
     set("[data-biz]", d.business_name);
-    set("[data-biz2]", d.business_name);
     set("[data-phone]", d.phone);
     set("[data-loss]", "About " + money(l) + " a month");
     box.querySelector(".call").setAttribute("href", "tel:" + DEMO_TEL);
-    set(".num", DEMO_SHOW);
+    set("[data-num]", DEMO_SHOW);
     var t = document.querySelector(".trust"); if (t) t.hidden = true;
     window.scrollTo({ top: 0 });
     box.querySelector("h1").focus();
