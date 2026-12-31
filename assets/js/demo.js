@@ -42,6 +42,9 @@
     phone.removeAttribute("aria-invalid");
   });
 
+  var agree = form.querySelector("[name=agree]");
+  agree.addEventListener("change", function () { agree.removeAttribute("aria-invalid"); clearErr(); });
+
   // Same math as the server: missed calls a week x 4.33 weeks x half were jobs x job value.
   var JOB = { "under-150": [100, "$150"], "150-500": [300, "$300"], "500-1500": [900, "$900"], "1500-plus": [2000, "$2,000"] };
   var MISS = { "0-2": 1, "3-5": 4, "6-10": 8, "10-plus": 12 };
@@ -121,14 +124,15 @@
     var data = {
       variant: variant, first_name: val("first_name"), business_name: val("business_name"), industry: industry(),
       phone: phone.value, job_value: val("job_value"), missed_calls: val("missed_calls"),
-      consent: true, consent_version: "call-2026-12-30", tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), website: val("website"), page: location.pathname, referrer: document.referrer,
+      consent: agree.checked, consent_version: "agree-2026-12-31", tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(), website: val("website"), page: location.pathname, referrer: document.referrer,
       form_ms: started ? Date.now() - started : null, test: qs.get("test") === "1"
     };
     KEYS.forEach(function (k) { if (track[k]) data[k] = track[k]; });
     var miss = !data.first_name ? "Please add your first name." : !data.business_name ? "Please add your business name." :
       !data.industry ? "Please say what kind of business it is." : !data.job_value ? "Please pick an average job value." :
-      !data.missed_calls ? "Please pick how many calls you miss." : phone.value.replace(/\D/g, "").length !== 10 ? "Please enter a 10-digit mobile number." : "";
-    if (miss) { if (/mobile/.test(miss)) phone.setAttribute("aria-invalid", "true"); return showErr(miss); }
+      !data.missed_calls ? "Please pick how many calls you miss." : phone.value.replace(/\D/g, "").length !== 10 ? "Please enter a 10-digit mobile number." :
+      !agree.checked ? "Please check the box so Callie can call you." : "";
+    if (miss) { if (/mobile/.test(miss)) phone.setAttribute("aria-invalid", "true"); if (/check the box/.test(miss)) agree.setAttribute("aria-invalid", "true"); return showErr(miss); }
 
     var btn = form.querySelector("[type=submit]"), label = btn.innerHTML;
     btn.disabled = true; btn.textContent = "Getting Callie…";

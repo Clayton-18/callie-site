@@ -36,6 +36,11 @@ body.demo-page{min-height:100vh;background:
 
 .d-btn{width:100%;justify-content:center;min-height:58px;font-size:18px;margin-top:6px}
 .d-btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:4px 0 16px;color:var(--soft);font-size:14.5px;line-height:1.5;cursor:pointer}
+.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--green);cursor:pointer}
+.agree input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.agree input[aria-invalid=true]{outline:2px solid #FF6B6B;outline-offset:2px}
+.agree a{color:var(--white);text-decoration:underline}
 .consent{font-size:12.5px;line-height:1.5;color:var(--mute);margin-top:14px}
 .callnote{font-size:15px;color:var(--soft);text-align:center;margin:4px 0 10px}
 .consent a{color:var(--soft)}
