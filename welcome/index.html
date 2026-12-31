@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your Callie | Callie</title>
+<meta name="description" content="Tell us about your business so we can set up Callie, your AI receptionist.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1628">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css?v=13">
+<link rel="stylesheet" href="../assets/css/site.css?v=13">
+<link rel="stylesheet" href="../assets/css/demo.css?v=6">
+<link rel="stylesheet" href="../assets/css/intake.css?v=1">
+</head>
+<body class="demo-page intake-page">
+<header class="d-top"><a class="brand" href="../"><img src="../assets/img/callie-logo-animated.svg" alt="" width="34" height="34">Callie</a></header>
+<main class="d-main" id="main">
+<div class="d-card" id="card">
+<p class="d-eyebrow">You're in · Step 2 of 2</p>
+<h1>Let's set up your Callie.</h1>
+<p class="d-sub">Your free week has started. Tell us about your business and we'll have Callie ready by the end of the day on <strong data-ready>the next business day</strong>. Takes about 12 minutes, and your answers save on this device as you go.</p>
+
+<form id="intake-form" novalidate>
+  <div class="err" role="alert"></div>
+
+  <section class="sec" aria-labelledby="s1"><h2 id="s1"><span>1</span>You and your business</h2>
+    <div class="row2">
+      <div class="f"><label for="owner_name">Your name</label><input class="in" id="owner_name" name="owner_name" autocomplete="name" placeholder="Mike Torres" required></div>
+      <div class="f"><label for="business_name">Business name <span class="hint">(how Callie should say it)</span></label><input class="in" id="business_name" name="business_name" autocomplete="organization" placeholder="Lone Star Comfort Air" required></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="email">Email <span class="hint">(call summaries go here)</span></label><input class="in" id="email" name="email" type="email" autocomplete="email" placeholder="mike@lonestarair.com" required></div>
+      <div class="f"><label for="cell">Your cell</label><input class="in" id="cell" name="cell" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(214) 555-0100" required></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="industry">What kind of business?</label>
+        <input class="in" id="industry" name="industry" list="ind-list" placeholder="HVAC, plumbing, roofing…" autocomplete="off" required>
+        <datalist id="ind-list"><option value="HVAC"><option value="Plumbing"><option value="Electrical"><option value="Roofing"><option value="Lawn &amp; landscaping"><option value="Pool service"><option value="Cleaning"><option value="Pest control"><option value="Garage doors"><option value="Locksmith"><option value="Auto repair"><option value="Salon"></datalist></div>
+      <div class="f"><label for="website_url">Website <span class="hint">(optional)</span></label><input class="in" id="website_url" name="website_url" inputmode="url" autocomplete="url" placeholder="lonestarair.com"></div>
+    </div>
+    <div class="f"><label for="address">Address customers come to <span class="hint">(optional, leave blank if you go to them)</span></label><input class="in" id="address" name="address" autocomplete="street-address" placeholder="1200 Main St, Fort Worth"></div>
+    <fieldset class="f"><legend>Do Spanish-speaking customers call you?</legend>
+      <div class="tiles t3">
+        <label class="choice"><input type="radio" name="spanish" value="often" required><span>Often</span></label>
+        <label class="choice"><input type="radio" name="spanish" value="sometimes"><span>Sometimes</span></label>
+        <label class="choice"><input type="radio" name="spanish" value="rarely"><span>Rarely or never</span></label>
+      </div>
+      <p class="note">This helps us plan. Callie answers in English.</p></fieldset>
+  </section>
+
+  <section class="sec" aria-labelledby="s2"><h2 id="s2"><span>2</span>Your phone line</h2>
+    <div class="row2">
+      <div class="f"><label for="business_phone">The number customers call</label><input class="in" id="business_phone" name="business_phone" type="tel" inputmode="tel" placeholder="(817) 555-0123" required></div>
+      <div class="f"><label for="carrier">Who's your phone company?</label>
+        <select class="in" id="carrier" name="carrier" required>
+          <option value="">Pick one</option>
+          <option>AT&amp;T</option><option>Verizon</option><option>T-Mobile</option><option>Spectrum</option><option>Comcast / Xfinity</option>
+          <option>RingCentral</option><option>Google Voice</option><option>Grasshopper</option><option>OpenPhone / Quo</option><option>Other</option><option>Not sure</option>
+        </select></div>
+    </div>
+    <div class="f other" data-show="carrier=Other"><label for="carrier_other">Which one?</label><input class="in" id="carrier_other" name="carrier_other" placeholder="Phone company name"></div>
+    <fieldset class="f"><legend>What kind of line is it?</legend>
+      <div class="tiles">
+        <label class="choice"><input type="radio" name="line_type" value="cell" required><span>A cell phone</span></label>
+        <label class="choice"><input type="radio" name="line_type" value="landline"><span>An office landline</span></label>
+        <label class="choice"><input type="radio" name="line_type" value="system"><span>A phone system or app (RingCentral, etc.)</span></label>
+        <label class="choice"><input type="radio" name="line_type" value="not_sure"><span>Not sure</span></label>
+      </div></fieldset>
+    <fieldset class="f"><legend>Who can change the settings on that line?</legend>
+      <div class="tiles t3">
+        <label class="choice"><input type="radio" name="line_admin" value="me" required><span>Me</span></label>
+        <label class="choice"><input type="radio" name="line_admin" value="other"><span>Someone else</span></label>
+        <label class="choice"><input type="radio" name="line_admin" value="not_sure"><span>Not sure</span></label>
+      </div></fieldset>
+    <div class="f other" data-show="line_admin=other"><label for="line_admin_name">Who? <span class="hint">(name and how to reach them)</span></label><input class="in" id="line_admin_name" name="line_admin_name" placeholder="Our office manager, Lisa, (817) 555-0144"></div>
+    <p class="note">We ask so we can send you the right steps for forwarding your calls.</p>
+    <fieldset class="f"><legend>When should Callie answer?</legend>
+      <div class="tiles t3">
+        <label class="choice"><input type="radio" name="answer_when" value="all" required><span>Every call</span></label>
+        <label class="choice"><input type="radio" name="answer_when" value="missed"><span>Only calls I don't pick up</span></label>
+        <label class="choice"><input type="radio" name="answer_when" value="after_hours"><span>After hours only</span></label>
+      </div></fieldset>
+  </section>
+
+  <section class="sec" aria-labelledby="s3"><h2 id="s3"><span>3</span>Hours and area</h2>
+    <div class="f"><label for="hours">Business hours</label><textarea class="in" id="hours" name="hours" rows="3" placeholder="Mon–Fri 7am–6pm, Sat 8am–noon, closed Sunday" required></textarea></div>
+    <div class="f"><label for="service_area">Area you serve <span class="hint">(cities, counties or ZIP codes)</span></label><textarea class="in" id="service_area" name="service_area" rows="2" placeholder="Fort Worth, Arlington, Keller, Southlake and nearby" required></textarea></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s4"><h2 id="s4"><span>4</span>Your jobs</h2>
+    <div class="f"><label for="services">Services you offer</label><textarea class="in" id="services" name="services" rows="4" placeholder="AC repair, furnace repair, new system installs, maintenance plans, duct cleaning" required></textarea></div>
+    <div class="f"><label for="not_offered">Jobs you don't do <span class="hint">(optional, so Callie doesn't say yes to them)</span></label><textarea class="in" id="not_offered" name="not_offered" rows="2" placeholder="Commercial buildings, window units, mobile homes"></textarea></div>
+    <div class="f"><label for="always_ask">Anything Callie should always ask callers? <span class="hint">(optional)</span></label><textarea class="in" id="always_ask" name="always_ask" rows="2" placeholder="How old is the system? Is there a gate code?"></textarea>
+      <p class="note">She already asks for their name, number, address, what they need and when.</p></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s5c"><h2 id="s5c"><span>5</span>Calls and callbacks</h2>
+    <div class="f"><label for="callback_when">When can callers expect a call back?</label><textarea class="in" id="callback_when" name="callback_when" rows="2" placeholder="Within an hour during business hours. After hours, first thing the next morning." required></textarea>
+      <p class="note">Callie tells callers this, so pick something you can keep.</p></div>
+    <fieldset class="f"><legend>Do you take emergency calls?</legend>
+      <div class="tiles t3">
+        <label class="choice"><input type="radio" name="emergency_take" value="24-7" required><span>Yes, any time</span></label>
+        <label class="choice"><input type="radio" name="emergency_take" value="hours"><span>Yes, during business hours</span></label>
+        <label class="choice"><input type="radio" name="emergency_take" value="no"><span>No</span></label>
+      </div></fieldset>
+    <fieldset class="f other" data-show="emergency_take=24-7|hours"><legend>When a caller has an emergency, Callie should:</legend>
+      <div class="tiles t2">
+        <label class="choice"><input type="radio" name="emergency_do" value="transfer"><span>Put them through to my phone</span></label>
+        <label class="choice"><input type="radio" name="emergency_do" value="urgent"><span>Mark it URGENT in my summary email</span></label>
+      </div></fieldset>
+    <fieldset class="f"><legend>An existing customer asks about a job (where's my tech, my invoice):</legend>
+      <div class="tiles t2">
+        <label class="choice"><input type="radio" name="existing_calls" value="message" required><span>Take a message</span></label>
+        <label class="choice"><input type="radio" name="existing_calls" value="transfer"><span>Put them through to my phone</span></label>
+      </div></fieldset>
+    <fieldset class="f"><legend>Someone asks for a specific person:</legend>
+      <div class="tiles t2">
+        <label class="choice"><input type="radio" name="person_calls" value="message" required><span>Take a message</span></label>
+        <label class="choice"><input type="radio" name="person_calls" value="transfer"><span>Put them through to my phone</span></label>
+      </div></fieldset>
+    <fieldset class="f"><legend>Sales calls and vendors:</legend>
+      <div class="tiles t2">
+        <label class="choice"><input type="radio" name="sales_calls" value="message" required><span>Take a message</span></label>
+        <label class="choice"><input type="radio" name="sales_calls" value="decline"><span>Politely say no, no message</span></label>
+      </div></fieldset>
+    <div class="f other" data-show="transfer"><label for="transfer_phone">Number to put calls through to</label><input class="in" id="transfer_phone" name="transfer_phone" type="tel" inputmode="tel" placeholder="(214) 555-0100"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s5"><h2 id="s5"><span>6</span>What callers ask</h2>
+    <div class="f"><label for="prices">Prices Callie can share <span class="hint">(optional)</span></label><textarea class="in" id="prices" name="prices" rows="3" placeholder="Service call $89, waived if we do the repair. Maintenance plan $15/month."></textarea>
+      <p class="note">Leave it blank and Callie won't quote any prices. She'll tell callers you'll follow up with pricing.</p></div>
+    <div class="f"><label for="faqs">Questions callers ask, and your answers <span class="hint">(optional)</span></label><textarea class="in" id="faqs" name="faqs" rows="4" placeholder="Do you offer financing? Yes, through our partner, ask the tech.&#10;Do you work weekends? Saturdays only, mornings."></textarea></div>
+    <div class="f"><label for="never_say">Anything Callie should never say or promise? <span class="hint">(optional)</span></label><textarea class="in" id="never_say" name="never_say" rows="2" placeholder="Never promise same-day service. Don't name our techs."></textarea></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s6"><h2 id="s6"><span>7</span>After each call</h2>
+    <div class="f"><label for="summary_emails">Anyone else who should get call summaries? <span class="hint">(optional, separate with commas)</span></label><input class="in" id="summary_emails" name="summary_emails" inputmode="email" placeholder="office@lonestarair.com"></div>
+    <fieldset class="f"><legend>How do you schedule jobs today?</legend>
+      <div class="tiles">
+        <label class="choice"><input type="radio" name="scheduler" value="google" required><span>Google Calendar</span></label>
+        <label class="choice"><input type="radio" name="scheduler" value="outlook"><span>Outlook / Microsoft 365</span></label>
+        <label class="choice"><input type="radio" name="scheduler" value="jobber"><span>Jobber</span></label>
+        <label class="choice"><input type="radio" name="scheduler" value="hcp"><span>Housecall Pro</span></label>
+        <label class="choice"><input type="radio" name="scheduler" value="servicetitan"><span>ServiceTitan</span></label>
+        <label class="choice"><input type="radio" name="scheduler" value="paper"><span>Paper or whiteboard</span></label>
+        <label class="choice span2"><input type="radio" name="scheduler" value="other"><span>Something else</span></label>
+      </div></fieldset>
+    <div class="f other" data-show="scheduler=other"><label for="scheduler_other">What do you use?</label><input class="in" id="scheduler_other" name="scheduler_other" placeholder="App or system name"></div>
+    <p class="note">Callie starts by taking down each caller's job details and emailing them to you. We ask about your schedule so we know what to connect if you want her booking jobs later.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="s7"><h2 id="s7"><span>8</span>Anything else?</h2>
+    <div class="f"><label for="notes">Anything we should know <span class="hint">(optional)</span></label><textarea class="in" id="notes" name="notes" rows="3" placeholder="We're closed the week of July 4th. Always ask if they're a current customer."></textarea></div>
+  </section>
+
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="agree"><input type="checkbox" name="confirm" required><span>I'm allowed to change how this business's calls are answered, and I understand callers will be talking with Callie, an AI receptionist.</span></label>
+  <button class="btn d-btn" type="submit">Send my setup details →</button>
+  <p class="consent">Questions? Email <a href="mailto:support@callieanswers.com">support@callieanswers.com</a>. <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a></p>
+</form>
+</div>
+<p class="trust">Clayton, Dallas-Fort Worth. <b>You deal with me directly.</b></p>
+</main>
+
+<template id="done-tpl">
+  <div class="done">
+    <img class="ring" src="../assets/img/callie-logo-animated.svg" alt="" width="84" height="84">
+    <h1 tabindex="-1">Got it, <span data-first></span>.</h1>
+    <p class="d-sub">Callie will be ready by the end of the day on <strong data-ready></strong>.</p>
+    <ol>
+      <li>We build Callie to answer as <strong data-biz></strong>, using what you just told us.</li>
+      <li>We email you at <strong data-email></strong> with the steps to forward your calls to her.</li>
+      <li>Until you forward your calls, nothing changes on your phone line.</li>
+    </ol>
+    <p class="from" data-when="emailed">We also emailed you a copy of your answers. Need to change something? Reply to that email.</p>
+    <p class="from" data-when="not-emailed">Need to change something? Email support@callieanswers.com.</p>
+  </div>
+</template>
+<script src="../assets/js/intake.js?v=2" defer></script>
+</body>
+</html>
