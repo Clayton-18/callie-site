@@ -62,7 +62,8 @@
     if (now - last > 33) { last = now; draw((now - t0) / 1000); }   // about 30 fps is plenty
     requestAnimationFrame(frame);
   }
-  function start() { if (running || still || !visible || document.hidden) return; running = true; requestAnimationFrame(frame); }
+  var ready = false;   // motion waits until the page has loaded, so it doesn't slow the first paint
+  function start() { if (!ready || running || still || !visible || document.hidden) return; running = true; requestAnimationFrame(frame); }
   function stop() { running = false; }
 
   size(); draw(2.4);
@@ -72,5 +73,6 @@
   }
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); draw((performance.now() - t0) / 1000); }, 120); });
-  start();
+  function go() { setTimeout(function () { ready = true; start(); }, 1500); }
+  document.readyState === 'complete' ? go() : window.addEventListener('load', go);
 })();
