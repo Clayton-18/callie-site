@@ -158,6 +158,8 @@
     set("[data-biz]", d.business_name);
     set("[data-phone]", d.phone);
     set("[data-loss]", "About " + money(l) + " a month");
+    if (JOB[d.job_value] && MISS[d.missed_calls]) set("[data-how]", "Based on about " + MISS[d.missed_calls] + " missed calls a week, half of them turning into jobs, at about " + money(JOB[d.job_value][0]) + " a job.");
+    if (qs.get("test") === "1") { var tn = box.querySelector("[data-test]"); if (tn) tn.hidden = false; }
     box.querySelector(".call").setAttribute("href", "tel:" + DEMO_TEL);
     set("[data-num]", DEMO_SHOW);
     var t = document.querySelector(".trust"); if (t) t.hidden = true;

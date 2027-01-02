@@ -82,3 +82,7 @@ body.demo-page{min-height:100vh;background:
 /* Keep text light even if a site.css rule targets a shared name */
 .demo-page .d-card,.demo-page .d-card h1,.demo-page .d-card h2,.demo-page .brand{color:var(--white)}
 .d-card section{padding:0}
+
+.loss .how{display:block;margin-top:6px;font-size:14px;opacity:.85}
+.done .btn.free{display:flex;width:100%;margin:0 0 18px}
+.testnote{font-size:13px;opacity:.7;margin:0 0 12px}
