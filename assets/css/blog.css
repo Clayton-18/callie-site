@@ -32,6 +32,10 @@
 .sources ul{padding-left:1.2em}
 .sources li+li{margin-top:4px}
 .sources a{color:var(--mute)}
+.post-photo{margin:0 0 32px}
+.post-photo img{width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+.post-photo figcaption{color:var(--mute);font-size:13px;margin-top:8px}
+.post-photo figcaption a{color:var(--mute)}
 .post-list{padding-top:0}
 .post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;max-width:1000px;margin:0 auto}
 .post-card{display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;text-decoration:none;transition:border-color .15s,transform .15s}
